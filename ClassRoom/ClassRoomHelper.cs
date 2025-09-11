@@ -22,7 +22,8 @@
 
             student.Add(addStudent);
             Console.WriteLine("");
-            Console.WriteLine($"Student {name} was added to the list\n");
+            Console.WriteLine($"Student {name} was added to the list, press any key to continue\n");
+            Console.ReadKey();
 
         }
 
@@ -108,50 +109,52 @@
             for (int i = 0; i < students.Count; i++)
             {
                 var s = students[i];
-                Console.WriteLine($"{i + 1}. {s.Name} | level: {s.ProgramingLevel} | present {s.IsPresent}");
+                Console.WriteLine($"{i + 1}. {s.Name} | level: {s.ProgramingLevel} | present: {s.IsPresent}");
 
             }
             Console.WriteLine("Press any key to continue");
             Console.ReadKey();
         }
+
         //case 5 
-
-        public static void StudentInfo(List<Student> students)
+        public static void ShowStudentDetails(List<Student> students)
         {
-
-
             if (students.Count == 0)
             {
-                Console.WriteLine("No students in the list, press any key to continue");
+                Console.WriteLine("No students in list, press any key to continue");
                 Console.ReadKey();
                 return;
             }
-            Console.WriteLine("=== CLASSLIST ===");
-            Console.WriteLine("Choose student:  ");
             for (int i = 0; i < students.Count; i++)
             {
-                var s = students[i];
-                Console.WriteLine($" [{i + 1}]. {s.Name}");
+                Console.WriteLine($"[{i + 1}] {students[i].Name}");
             }
-            Console.Write($"Choose: (1 - {students.Count}):  ");
-            int choice = int.Parse(Console.ReadLine());
 
-            Student choosenStudent = students[choice - 1];
-            Console.WriteLine($"Chosen student: {choosenStudent.Name} | level {choosenStudent.ProgramingLevel}\n");
-            if (choosenStudent.ToolsList.Count == 0)
+            Console.WriteLine($"Choose student [{students.Count}]: ");
+            int pick = int.Parse(Console.ReadLine());
+
+            Student s = students[pick - 1];
+            Console.WriteLine($"=== student details ===");
+            Console.WriteLine($"Name: {s.Name} ");
+            Console.WriteLine($"Programing level: {s.ProgramingLevel}/100");
+            Console.WriteLine("Tools:");
+            if (s.ToolsList.Count == 0)
             {
-                Console.WriteLine("This student has no tools yet.");
-                return;
+                Console.WriteLine("No tools yet");
             }
-            Console.Write("Tools: ");
-            foreach (Tool t in choosenStudent.ToolsList)
+            else
             {
-                Console.WriteLine($"{t.Name}");
+                foreach (Tool t in s.ToolsList)
+                {
+                    Console.WriteLine($" - {t.Name} | (Difficulty: {t.Difficulty} | Description: {t.Description})");
+                }
+
             }
-            Console.WriteLine("\nPress any key to continue...");
+
+            Console.WriteLine("===============");
+            Console.WriteLine("Press any key to continue");
             Console.ReadKey();
         }
-
 
         //case 6
         public static void ReseteAttendenc(List<Student> students)

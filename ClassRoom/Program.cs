@@ -15,7 +15,15 @@
 
              };
 
-            List<Student> studentList = new List<Student>();
+            List<Student> studentList = new List<Student>
+            {
+                new Student {Name = "Linda", IsPresent = false, ProgramingLevel = 0, ToolsList = new List<Tool>()},
+                new Student {Name = "Emma", IsPresent = false, ProgramingLevel = 0, ToolsList = new List<Tool>()},
+                new Student {Name = "Robin", IsPresent = false, ProgramingLevel = 0, ToolsList = new List<Tool>()},
+                new Student {Name = "Sebastian", IsPresent = false, ProgramingLevel = 0, ToolsList = new List<Tool>()},
+                new Student {Name = "Alina", IsPresent = false, ProgramingLevel = 0, ToolsList = new List<Tool>()}
+
+            };
 
 
 
@@ -53,7 +61,7 @@
                         ClassRoomHelper.ShowStudentList(studentList);
                         break;
                     case 5:
-                        ClassRoomHelper.StudentInfo(studentList);
+                        ClassRoomHelper.ShowStudentDetails(studentList);
                         break;
                     case 6:
                         ClassRoomHelper.ReseteAttendenc(studentList);
